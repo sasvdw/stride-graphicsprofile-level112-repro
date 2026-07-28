@@ -38,14 +38,27 @@ This has been present since the initial open-source commit (2018). The June-2025
 for GraphicsDevice" (`beb66ce9b`) added the `[Display("Level 11.2 ~ like Direct3D 11.2 / Vulkan
 1.1")]` label, which makes an unusable option look legitimate in the settings dropdown.
 
-## Reproduction 1 — a Stride project (the user-facing crash)
+## Reproduction 1 — minimal Stride game (`StrideProject/`)
 
-The `StrideProject/` folder is where the minimal game project goes (create it from the editor):
+A **code-only** Stride game (Stride Community Toolkit — no editor or assets) that requests **Level
+11.2**, the same tier a project's Game Settings "Default Graphics Profile = Level 11.2" would request:
 
-1. New empty game project, **Direct3D11** backend.
-2. Game Settings → Rendering → **Default Graphics Profile = Level 11.2**.
-3. Run → crashes at startup with the exception above.
-4. Switch the backend to Direct3D12 → also crashes (at device creation). Vulkan → runs.
+```
+cd StrideProject
+dotnet run -c Release
+```
+
+Observed output (Stride 4.3.0.2507, Direct3D11):
+
+```
+Unhandled exception. System.InvalidOperationException: Graphics profiles [Level_11_2] are not supported by the device. The highest available profile is [Level_11_1].
+   at Stride.Games.GraphicsDeviceManager.FindBestDevice(Boolean anySuitableDevice)
+```
+
+Same crash as the editor path (`Game Settings → Rendering → Default Graphics Profile = Level 11.2 →
+Run`): device creation fails before anything renders. Reproduces on any GPU (and on WARP, per
+Reproduction 2). The exact message text varies slightly by Stride version; the crash site
+(`FindBestDevice` rejecting `Level_11_2`) is identical.
 
 ## Reproduction 2 — WARP software-renderer proof (hardware-independent clincher)
 
@@ -84,5 +97,7 @@ failure is removed. See PR **stride3d/stride#\<pr-num\>**.
 
 ## Environment
 
-- Stride: `master` (reproduces on current master; the mapping has been wrong since 2018).
-- OS: Windows. WARP proof uses `Silk.NET.Direct3D11` 2.23.0 (the version Stride references).
+- Reproduces on Stride `master` and on released versions (the code-only repro uses the published
+  Stride 4.3.0.2507 via Stride Community Toolkit 1.0.0-preview.62). The mapping has been wrong since
+  the 2018 open-source commit.
+- OS: Windows. The WARP proof uses `Silk.NET.Direct3D11` 2.23.0 (the version Stride references).
