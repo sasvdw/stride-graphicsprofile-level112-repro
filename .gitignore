@@ -1,0 +1,18 @@
+# .NET build output
+bin/
+obj/
+[Bb]uild/
+*.user
+*.suo
+.vs/
+
+# Stride generated / cache
+Cache/
+cache/
+*.sdpkg.user
+**/GameSettings.sdgfxcomp.user
+local.properties
+
+# OS
+Thumbs.db
+.DS_Store
