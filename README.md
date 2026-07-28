@@ -3,7 +3,8 @@
 Minimal reproduction for a long-standing Stride bug: selecting **Default Graphics Profile =
 Level 11.2** crashes at startup on the Direct3D backends.
 
-> Upstream issue: **stride3d/stride#\<issue-num\>** · Fix PR: **stride3d/stride#\<pr-num\>**
+> Upstream issue: **[stride3d/stride#3301](https://github.com/stride3d/stride/issues/3301)** ·
+> Fix PR: **[stride3d/stride#3302](https://github.com/stride3d/stride/pull/3302)**
 > (branch `fix/graphicsprofile-level-11-2-mapping`)
 
 ## Symptom
@@ -93,7 +94,7 @@ WARP advertises a high feature level, yet the non-existent 0xB200 fails while
 Map `Level_11_2` to its real capability tier (FL 11_1) in the Direct3D profile→feature-level mapping,
 so all backends accept it and run at 11_1 (matching Vulkan). Profiles a device genuinely cannot
 provide (e.g. `Level_11_x` on FL10-only hardware) still fail correctly — only the invalid-value
-failure is removed. See PR **stride3d/stride#\<pr-num\>**.
+failure is removed. See PR **[stride3d/stride#3302](https://github.com/stride3d/stride/pull/3302)**.
 
 ## Environment
 
